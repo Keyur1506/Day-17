@@ -16,51 +16,28 @@ const navbar = document.getElementById("navbar");
 
 if(menuBtn && navbar){
 
-menuBtn.onclick = ()=>{
+    menuBtn.addEventListener("click",()=>{
 
-navbar.classList.toggle("active");
+        navbar.classList.toggle("active");
 
-};
-
-}
-
-// Close menu when clicking any link
-
-const navLinks = document.querySelectorAll("#navbar a");
-
-
-if(navLinks.length > 0){
-
-
-    navLinks.forEach(link=>{
-
-
-        link.addEventListener("click",()=>{
-
-
-            if(navbar){
-
-                navbar.classList.remove("active");
-
-            }
-
-
-            if(menuBtn){
-
-                menuBtn.classList.remove("active");
-
-            }
-
-
-        });
-
+        menuBtn.classList.toggle("active");
 
     });
 
-
 }
 
+// CLOSE MENU AFTER CLICK LINK
 
+document.querySelectorAll("#navbar a").forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        navbar.classList.remove("active");
+
+        menuBtn.classList.remove("active");
+
+    });
+});
 
 
 
