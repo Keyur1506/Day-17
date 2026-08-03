@@ -9,28 +9,20 @@
 // MOBILE MENU
 // ========================================
 
+
 const menuBtn = document.getElementById("menuBtn");
 const navbar = document.getElementById("navbar");
 
 
 if(menuBtn && navbar){
 
+menuBtn.onclick = ()=>{
 
-    menuBtn.addEventListener("click",()=>{
+navbar.classList.toggle("active");
 
-
-        navbar.classList.toggle("active");
-
-
-        menuBtn.classList.toggle("active");
-
-
-    });
-
+};
 
 }
-
-
 
 // Close menu when clicking any link
 
