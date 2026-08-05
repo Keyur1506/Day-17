@@ -1,503 +1,314 @@
-/*=========================================
+/*=========================================================
         EDUNOVA INSTITUTE
-        FINAL SCRIPT.JS - PART 1
-=========================================*/
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    /*=========================
-        MOBILE MENU
-    =========================*/
-
-    const menuBtn = document.getElementById("menuBtn");
-    const navbar = document.getElementById("navbar");
-
-    if (menuBtn && navbar) {
-
-        menuBtn.addEventListener("click", () => {
-
-            navbar.classList.toggle("active");
-            menuBtn.classList.toggle("active");
-
-        });
-
-        document.querySelectorAll("#navbar a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                navbar.classList.remove("active");
-                menuBtn.classList.remove("active");
-
-            });
-
-        });
-
-    }
-
-    /*=========================
-        STICKY HEADER
-    =========================*/
-
-    const header = document.querySelector(".header");
-
-    function stickyHeader() {
-
-        if (!header) return;
-
-        if (window.scrollY > 80) {
-
-            header.classList.add("sticky");
-
-        } else {
-
-            header.classList.remove("sticky");
-
-        }
-
-    }
-
-    stickyHeader();
-
-    window.addEventListener("scroll", stickyHeader);
-
-    /*=========================
-        ACTIVE MENU
-    =========================*/
-
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-    document.querySelectorAll("#navbar a").forEach(link => {
-
-        const href = link.getAttribute("href");
-
-        if (href === currentPage) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-    /*=========================
-        SMOOTH SCROLL
-    =========================*/
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-
-        anchor.addEventListener("click", function (e) {
-
-            const target = document.querySelector(this.getAttribute("href"));
-
-            if (target) {
-
-                e.preventDefault();
-
-                target.scrollIntoView({
-
-                    behavior: "smooth"
-
-                });
-
-            }
-
-        });
-
-    });
-
-    /*=========================
-        BACK TO TOP
-    =========================*/
-
-    const backTop = document.getElementById("backTop");
-
-    if (backTop) {
-
-        function toggleBackTop() {
-
-            if (window.scrollY > 300) {
-
-                backTop.classList.add("show");
-
-            } else {
-
-                backTop.classList.remove("show");
-
-            }
-
-        }
-
-        toggleBackTop();
-
-        window.addEventListener("scroll", toggleBackTop);
-
-        backTop.addEventListener("click", () => {
-
-            window.scrollTo({
-
-                top: 0,
-                behavior: "smooth"
-
-            });
-
-        });
-
-    }
-
-    /*=========================
-        CONTACT FORM
-    =========================*/
-
-    const form = document.querySelector(".contact-form");
-    const popup = document.getElementById("popup");
-    const popupClose = document.getElementById("popupClose");
-
-    if (form) {
-
-        form.addEventListener("submit", function (e) {
-
-            e.preventDefault();
-
-            let valid = true;
-
-            this.querySelectorAll("[required]").forEach(input => {
-
-                if (input.value.trim() === "") {
-
-                    valid = false;
-                    input.style.border = "2px solid red";
-
-                } else {
-
-                    input.style.border = "1px solid #ddd";
-
-                }
-
-            });
-
-            const email = this.querySelector('input[type="email"]');
-
-            if (email) {
-
-                const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-                if (!pattern.test(email.value)) {
-
-                    valid = false;
-
-                    email.style.border = "2px solid red";
-
-                }
-
-            }
-
-            if (!valid) {
-
-                return;
-
-            }
-
-            if (popup) {
-
-                popup.classList.add("active");
-
-            }
-
-            this.reset();
-
-        });
-
-    }
-
-    if (popupClose && popup) {
-
-        popupClose.addEventListener("click", () => {
-
-            popup.classList.remove("active");
-
-        });
-
-    }
-
-});
+        FINAL SCRIPT.JS
+        PART 1
+=========================================================*/
+
+"use strict";
 
 /*=========================================
-        EDUNOVA INSTITUTE
-        FINAL SCRIPT.JS - PART 2
+      SELECT ELEMENTS
 =========================================*/
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    /*=================================
-        COUNTER ANIMATION
-    =================================*/
-
-    const counters = document.querySelectorAll(".counter-box h2");
-
-    if (counters.length) {
-
-        let started = false;
-
-        function runCounter() {
-
-            const section = document.querySelector(".counter");
-
-            if (!section || started) return;
-
-            const top = section.getBoundingClientRect().top;
-
-            if (top < window.innerHeight - 100) {
-
-                started = true;
-
-                counters.forEach(counter => {
-
-                    const target = parseInt(counter.dataset.target || counter.innerText.replace(/\D/g, ""));
-
-                    let count = 0;
-
-                    const step = Math.max(1, Math.ceil(target / 100));
-
-                    const timer = setInterval(() => {
-
-                        count += step;
-
-                        if (count >= target) {
-
-                            counter.innerText = target + "+";
-
-                            clearInterval(timer);
-
-                        } else {
-
-                            counter.innerText = count + "+";
-
-                        }
-
-                    }, 20);
-
-                });
-
-            }
-
-        }
-
-        runCounter();
-
-        window.addEventListener("scroll", runCounter);
-
-    }
-
-    /*=================================
-        SCROLL ANIMATION
-    =================================*/
-
-    const reveals = document.querySelectorAll(
-        ".course-card,.team-card,.why-card,.feature-card,.gallery-item,.testimonial-card,.contact-card"
-    );
-
-    const observer = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.15
-    });
-
-    reveals.forEach(item => {
-
-        item.style.opacity = "0";
-        item.style.transform = "translateY(40px)";
-        item.style.transition = ".6s ease";
-
-        observer.observe(item);
-
-    });
-
-    /*=================================
-        IMAGE ERROR HANDLER
-    =================================*/
-
-    document.querySelectorAll("img").forEach(img => {
-
-        img.onerror = function () {
-
-            this.src = "images/no-image.png";
-
-        };
-
-    });
-
-    /*=================================
-        COURSE HOVER EFFECT
-    =================================*/
-
-    document.querySelectorAll(".course-card").forEach(card => {
-
-        card.addEventListener("mouseenter", () => {
-
-            card.style.transform = "translateY(-10px)";
-
-        });
-
-        card.addEventListener("mouseleave", () => {
-
-            card.style.transform = "";
-
-        });
-
-    });
-
-    /*=================================
-        LOADER
-    =================================*/
-
-    const loader = document.querySelector(".loader");
-
-    if (loader) {
-
-        window.addEventListener("load", () => {
-
-            loader.style.opacity = "0";
-
-            setTimeout(() => {
-
-                loader.style.display = "none";
-
-            }, 500);
-
-        });
-
-    }
-
-    /*=================================
-        WHATSAPP BUTTON
-    =================================*/
-
-    const whatsapp = document.querySelector(".whatsapp");
-
-    if (whatsapp) {
-
-        whatsapp.addEventListener("click", () => {
-
-            console.log("WhatsApp Clicked");
-
-        });
-
-    }
-
-    /*=================================
-        CURRENT YEAR
-    =================================*/
-
-    const year = document.getElementById("year");
-
-    if (year) {
-
-        year.textContent = new Date().getFullYear();
-
-    }
-
-    /*=================================
-        PREVENT EMPTY LINKS
-    =================================*/
-
-    document.querySelectorAll("a").forEach(link => {
-
-        if (link.getAttribute("href") === "#") {
-
-            link.addEventListener("click", e => {
-
-                e.preventDefault();
-
-            });
-
-        }
-
-    });
-
-    /*=================================
-        CONSOLE MESSAGE
-    =================================*/
-
-    console.log(
-        "%cEduNova Institute Website Loaded Successfully",
-        "color:#6C4DF6;font-size:16px;font-weight:bold;"
-    );
-
-});
-
-/*=========================================
-        EDUNOVA INSTITUTE
-        FINAL SCRIPT.JS - PART 3
-=========================================*/
-
-
-/*=========================================
-        POPUP AUTO CLOSE
-=========================================*/
+const header = document.querySelector(".header");
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+const contactForm = document.getElementById("contactForm");
 
 const popup = document.getElementById("popup");
+const closePopup = document.getElementById("closePopup");
 
-if (popup) {
+const backTop = document.getElementById("backTop");
 
-    const observer = new MutationObserver(() => {
+/*=========================================
+      MOBILE MENU
+=========================================*/
 
-        if (popup.classList.contains("active")) {
+if(menuBtn && navbar){
 
-            setTimeout(() => {
+    menuBtn.addEventListener("click",()=>{
 
-                popup.classList.remove("active");
+        navbar.classList.toggle("active");
+        menuBtn.classList.toggle("active");
 
-            }, 3000);
-
-        }
-
-    });
-
-    observer.observe(popup, {
-        attributes: true,
-        attributeFilter: ["class"]
     });
 
 }
 
-
 /*=========================================
-        CLOSE POPUP (ESC KEY)
+      CLOSE MENU AFTER CLICK
 =========================================*/
 
-document.addEventListener("keydown", function (e) {
+document.querySelectorAll("#navbar a").forEach(link=>{
 
-    if (e.key === "Escape") {
+    link.addEventListener("click",()=>{
 
-        if (popup) {
+        navbar.classList.remove("active");
+        menuBtn.classList.remove("active");
 
-            popup.classList.remove("active");
+    });
 
-        }
+});
+
+/*=========================================
+      STICKY HEADER
+=========================================*/
+
+window.addEventListener("scroll",()=>{
+
+    if(!header) return;
+
+    if(window.scrollY>80){
+
+        header.classList.add("sticky");
+
+    }
+    else{
+
+        header.classList.remove("sticky");
 
     }
 
 });
 
-
 /*=========================================
-    CLOSE POPUP CLICK OUTSIDE
+      ACTIVE NAVIGATION
 =========================================*/
 
-window.addEventListener("click", function (e) {
+const currentPage =
+window.location.pathname.split("/").pop() || "index.html";
 
-    if (popup && e.target === popup) {
+document.querySelectorAll("#navbar a").forEach(link=>{
+
+    const page = link.getAttribute("href");
+
+    if(page===currentPage){
+
+        link.classList.add("active");
+
+    }
+
+});
+
+/*=========================================
+      SMOOTH SCROLL
+=========================================*/
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+
+    anchor.addEventListener("click",function(e){
+
+        const target=document.querySelector(this.getAttribute("href"));
+
+        if(target){
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+
+                behavior:"smooth"
+
+            });
+
+        }
+
+    });
+
+});
+
+/*=========================================
+      BACK TO TOP
+=========================================*/
+
+if(backTop){
+
+    window.addEventListener("scroll",()=>{
+
+        if(window.scrollY>300){
+
+            backTop.classList.add("show");
+
+        }
+        else{
+
+            backTop.classList.remove("show");
+
+        }
+
+    });
+
+    backTop.addEventListener("click",()=>{
+
+        window.scrollTo({
+
+            top:0,
+            behavior:"smooth"
+
+        });
+
+    });
+
+}
+
+/*=========================================
+      PAGE LOADED
+=========================================*/
+
+window.addEventListener("load",()=>{
+
+    document.body.style.opacity="1";
+
+    console.log("✅ EduNova Loaded Successfully");
+
+});
+
+/*=========================================================
+        EDUNOVA INSTITUTE
+        FINAL SCRIPT.JS
+        PART 2
+=========================================================*/
+
+/*=========================================
+      CONTACT FORM
+=========================================*/
+
+if(contactForm){
+
+    contactForm.addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+        const name =
+        document.getElementById("name");
+
+        const email =
+        document.getElementById("email");
+
+        const phone =
+        document.getElementById("phone");
+
+        const subject =
+        document.getElementById("subject");
+
+        const message =
+        document.getElementById("message");
+
+        let valid = true;
+
+        /* Remove Old Border */
+
+        [name,email,phone,subject,message].forEach(input=>{
+
+            if(input){
+
+                input.style.border="1px solid #ddd";
+
+            }
+
+        });
+
+        /* Name Validation */
+
+        if(name && name.value.trim()===""){
+
+            name.style.border="2px solid red";
+
+            valid=false;
+
+        }
+
+        /* Email Validation */
+
+        const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if(email && !emailPattern.test(email.value.trim())){
+
+            email.style.border="2px solid red";
+
+            valid=false;
+
+        }
+
+        /* Phone Validation */
+
+        const phonePattern =
+        /^[0-9]{10}$/;
+
+        if(phone && !phonePattern.test(phone.value.trim())){
+
+            phone.style.border="2px solid red";
+
+            valid=false;
+
+        }
+
+        /* Subject Validation */
+
+        if(subject && subject.value.trim()===""){
+
+            subject.style.border="2px solid red";
+
+            valid=false;
+
+        }
+
+        /* Message Validation */
+
+        if(message && message.value.trim()===""){
+
+            message.style.border="2px solid red";
+
+            valid=false;
+
+        }
+
+        if(!valid){
+
+            alert("Please fill all details correctly.");
+
+            return;
+
+        }
+
+        /* SUCCESS POPUP */
+
+        if(popup){
+
+           popup.classList.add("active");
+
+        }
+
+        /* RESET FORM */
+
+        contactForm.reset();
+
+    });
+
+}
+
+/*=========================================
+      CLOSE POPUP BUTTON
+=========================================*/
+
+if(closePopup){
+
+    closePopup.addEventListener("click",()=>{
+
+        popup.classList.remove("active");
+
+    });
+
+}
+
+/*=========================================
+      CLOSE POPUP OUTSIDE
+=========================================*/
+
+window.addEventListener("click",(e)=>{
+
+    if(e.target===popup){
 
         popup.classList.remove("active");
 
@@ -505,52 +316,161 @@ window.addEventListener("click", function (e) {
 
 });
 
-
 /*=========================================
-        LAZY IMAGE LOADING
+      ESC KEY CLOSE POPUP
 =========================================*/
 
-document.querySelectorAll("img").forEach(img => {
+document.addEventListener("keydown",(e)=>{
 
-    img.setAttribute("loading", "lazy");
+    if(e.key==="Escape"){
+
+        if(popup){
+
+            popup.classList.remove("active");
+
+        }
+
+    }
 
 });
 
-
 /*=========================================
-        BUTTON RIPPLE EFFECT
+      INPUT FOCUS EFFECT
 =========================================*/
 
-document.querySelectorAll(".btn").forEach(button => {
+document.querySelectorAll("input, textarea").forEach(input=>{
 
-    button.addEventListener("click", function (e) {
+    input.addEventListener("focus",()=>{
 
-        const circle = document.createElement("span");
+        input.style.border="2px solid #6C4DF6";
 
-        const size = Math.max(this.clientWidth, this.clientHeight);
+    });
 
-        circle.style.width = size + "px";
-        circle.style.height = size + "px";
+    input.addEventListener("blur",()=>{
 
-        circle.style.position = "absolute";
-        circle.style.borderRadius = "50%";
-        circle.style.background = "rgba(255,255,255,.4)";
-        circle.style.pointerEvents = "none";
-        circle.style.left = (e.offsetX - size / 2) + "px";
-        circle.style.top = (e.offsetY - size / 2) + "px";
-        circle.style.transform = "scale(0)";
-        circle.style.animation = "ripple .6s linear";
+        input.style.border="1px solid #ddd";
 
-        this.style.position = "relative";
-        this.style.overflow = "hidden";
+    });
 
-        this.appendChild(circle);
+});
 
-        setTimeout(() => {
+/*=========================================================
+        EDUNOVA INSTITUTE
+        FINAL SCRIPT.JS
+        PART 3
+=========================================================*/
 
-            circle.remove();
+/*=========================================
+      COUNTER ANIMATION
+=========================================*/
 
-        }, 600);
+const counters = document.querySelectorAll(".counter-box h2");
+
+let counterStarted = false;
+
+function startCounter(){
+
+    const section = document.querySelector(".counter");
+
+    if(!section) return;
+
+    const top = section.getBoundingClientRect().top;
+
+    if(top < window.innerHeight-100 && !counterStarted){
+
+        counterStarted = true;
+
+        counters.forEach(counter=>{
+
+            const target = parseInt(
+                counter.innerText.replace(/\D/g,"")
+            );
+
+            let count = 0;
+
+            const speed = Math.max(1,target/100);
+
+            const timer = setInterval(()=>{
+
+                count += speed;
+
+                if(count>=target){
+
+                    counter.innerText = target + "+";
+                    clearInterval(timer);
+
+                }else{
+
+                    counter.innerText =
+                    Math.floor(count)+"+";
+
+                }
+
+            },20);
+
+        });
+
+    }
+
+}
+
+window.addEventListener("scroll",startCounter);
+
+
+/*=========================================
+      SCROLL REVEAL
+=========================================*/
+
+const reveals =
+document.querySelectorAll(
+".card,.course-card,.team-card,.gallery-item,.why-card,.feature-card,.testimonial-card"
+);
+
+function revealElements(){
+
+    reveals.forEach(item=>{
+
+        const top =
+        item.getBoundingClientRect().top;
+
+        if(top < window.innerHeight-80){
+
+            item.style.opacity="1";
+            item.style.transform="translateY(0)";
+
+        }
+
+    });
+
+}
+
+reveals.forEach(item=>{
+
+    item.style.opacity="0";
+    item.style.transform="translateY(40px)";
+    item.style.transition=".7s ease";
+
+});
+
+window.addEventListener("scroll",revealElements);
+window.addEventListener("load",revealElements);
+
+
+/*=========================================
+      COURSE HOVER
+=========================================*/
+
+document.querySelectorAll(".course-card").forEach(card=>{
+
+    card.addEventListener("mouseenter",()=>{
+
+        card.style.transform="translateY(-10px)";
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform="translateY(0)";
 
     });
 
@@ -558,167 +478,406 @@ document.querySelectorAll(".btn").forEach(button => {
 
 
 /*=========================================
-        SCROLL PROGRESS BAR
+      TEAM CARD EFFECT
 =========================================*/
 
-const progress = document.createElement("div");
+document.querySelectorAll(".team-card").forEach(card=>{
 
-progress.id = "progressBar";
+    card.addEventListener("mouseenter",()=>{
 
-progress.style.position = "fixed";
-progress.style.top = "0";
-progress.style.left = "0";
-progress.style.height = "4px";
-progress.style.width = "0%";
-progress.style.background = "#6C4DF6";
-progress.style.zIndex = "99999";
+        card.style.transform="translateY(-12px)";
 
-document.body.appendChild(progress);
+    });
 
-window.addEventListener("scroll", () => {
+    card.addEventListener("mouseleave",()=>{
 
-    const total =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
+        card.style.transform="translateY(0)";
 
-    const percent =
-        (window.pageYOffset / total) * 100;
-
-    progress.style.width = percent + "%";
+    });
 
 });
 
 
 /*=========================================
-        HERO TYPING EFFECT
+      GALLERY ZOOM EFFECT
 =========================================*/
 
-const typing = document.getElementById("typing");
+document.querySelectorAll(".gallery-item").forEach(item=>{
 
-if (typing) {
+    item.addEventListener("mouseenter",()=>{
 
-    const text = typing.innerText;
+        item.style.transform="scale(1.03)";
 
-    typing.innerText = "";
+    });
 
-    let i = 0;
+    item.addEventListener("mouseleave",()=>{
 
-    function typeWriter() {
+        item.style.transform="scale(1)";
 
-        if (i < text.length) {
+    });
 
-            typing.innerHTML += text.charAt(i);
+});
 
-            i++;
 
-            setTimeout(typeWriter, 50);
+/*=========================================
+      IMAGE ERROR HANDLER
+=========================================*/
+
+document.querySelectorAll("img").forEach(img=>{
+
+    img.addEventListener("error",()=>{
+
+        img.src="images/no-image.png";
+
+    });
+
+});
+
+
+/*=========================================
+      WHATSAPP BUTTON
+=========================================*/
+
+const whatsapp =
+document.querySelector(".whatsapp");
+
+if(whatsapp){
+
+    whatsapp.addEventListener("click",()=>{
+
+        const message =
+        encodeURIComponent(
+        "Hello EduNova Institute, I want admission."
+        );
+
+        window.open(
+
+        "https://wa.me/918000747574?text="+message,
+
+        "_blank"
+
+        );
+
+    });
+
+}
+
+
+/*=========================================
+      BUTTON RIPPLE EFFECT
+=========================================*/
+
+document.querySelectorAll(".btn").forEach(btn=>{
+
+    btn.addEventListener("click",function(e){
+
+        const circle =
+        document.createElement("span");
+
+        const size =
+        Math.max(this.clientWidth,this.clientHeight);
+
+        circle.style.width=size+"px";
+        circle.style.height=size+"px";
+
+        circle.style.position="absolute";
+        circle.style.borderRadius="50%";
+        circle.style.background="rgba(255,255,255,.4)";
+        circle.style.left=
+        e.offsetX-size/2+"px";
+        circle.style.top=
+        e.offsetY-size/2+"px";
+        circle.style.pointerEvents="none";
+        circle.style.transform="scale(0)";
+        circle.style.transition=".5s";
+
+        this.appendChild(circle);
+
+        requestAnimationFrame(()=>{
+
+            circle.style.transform="scale(3)";
+            circle.style.opacity="0";
+
+        });
+
+        setTimeout(()=>{
+
+            circle.remove();
+
+        },500);
+
+    });
+
+});
+
+
+/*=========================================
+      CONSOLE MESSAGE
+=========================================*/
+
+console.log(
+"✅ EduNova Institute Final JS Loaded Successfully"
+);
+
+/*=========================================================
+        EDUNOVA INSTITUTE
+        FINAL SCRIPT.JS
+        PART 4
+=========================================================*/
+
+
+/*=========================================
+        LOADER
+=========================================*/
+
+window.addEventListener("load",()=>{
+
+    const loader=document.querySelector(".loader");
+
+    if(loader){
+
+        setTimeout(()=>{
+
+            loader.style.opacity="0";
+            loader.style.visibility="hidden";
+
+        },700);
+
+    }
+
+});
+
+
+/*=========================================
+        AUTO YEAR
+=========================================*/
+
+const year=document.getElementById("year");
+
+if(year){
+
+    year.textContent=new Date().getFullYear();
+
+}
+
+
+/*=========================================
+        ACTIVE SECTION ON SCROLL
+=========================================*/
+
+const sections=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll("#navbar a");
+
+window.addEventListener("scroll",()=>{
+
+    let current="";
+
+    sections.forEach(section=>{
+
+        const sectionTop=section.offsetTop-120;
+
+        if(window.scrollY>=sectionTop){
+
+            current=section.getAttribute("id");
 
         }
 
-    }
+    });
 
-    typeWriter();
+    navLinks.forEach(link=>{
 
-}
+        link.classList.remove("active");
 
+        if(link.getAttribute("href")==="#"+current){
 
-/*=========================================
-        PRELOAD ANIMATION
-=========================================*/
+            link.classList.add("active");
 
-window.addEventListener("load", () => {
+        }
 
-    document.body.classList.add("loaded");
-
-});
-
-
-/*=========================================
-        PERFORMANCE
-=========================================*/
-
-window.addEventListener("resize", () => {
-
-    if (window.innerWidth > 992) {
-
-        const navbar = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menuBtn");
-
-        if (navbar) navbar.classList.remove("active");
-
-        if (menuBtn) menuBtn.classList.remove("active");
-
-    }
+    });
 
 });
 
 
 /*=========================================
-        RIPPLE KEYFRAMES
+        TYPING EFFECT
 =========================================*/
 
-const style = document.createElement("style");
+const typing=document.querySelector(".typing");
 
-style.innerHTML = `
+if(typing){
 
-@keyframes ripple{
+    const words=[
+        "Future Ready Skills",
+        "Professional Courses",
+        "100% Placement Support",
+        "Industry Experts"
+    ];
 
-from{
+    let wordIndex=0;
+    let charIndex=0;
+    let deleting=false;
 
-transform:scale(0);
+    function typeEffect(){
 
-opacity:1;
+        let currentWord=words[wordIndex];
+
+        if(!deleting){
+
+            typing.textContent=currentWord.substring(0,charIndex++);
+        }
+        else{
+
+            typing.textContent=currentWord.substring(0,charIndex--);
+
+        }
+
+        if(charIndex===currentWord.length+1){
+
+            deleting=true;
+
+            setTimeout(typeEffect,1200);
+
+            return;
+
+        }
+
+        if(charIndex===0 && deleting){
+
+            deleting=false;
+
+            wordIndex++;
+
+            if(wordIndex>=words.length){
+
+                wordIndex=0;
+
+            }
+
+        }
+
+        setTimeout(typeEffect,deleting?40:90);
+
+    }
+
+    typeEffect();
 
 }
 
-to{
 
-transform:scale(4);
+/*=========================================
+        PREVENT DOUBLE SUBMIT
+=========================================*/
 
-opacity:0;
+if(contactForm){
+
+    contactForm.addEventListener("submit",function(){
+
+        const btn=this.querySelector("button");
+
+        if(btn){
+
+            btn.disabled=true;
+
+            btn.innerHTML="Sending...";
+
+            setTimeout(()=>{
+
+                btn.disabled=false;
+
+                btn.innerHTML="Send Message";
+
+            },2500);
+
+        }
+
+    });
 
 }
 
-}
 
-`;
+/*=========================================
+        LAZY IMAGE EFFECT
+=========================================*/
 
-document.head.appendChild(style);
+const lazyImages=document.querySelectorAll("img");
+
+const observer=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity="1";
+            entry.target.style.transform="scale(1)";
+        }
+
+    });
+
+});
+
+lazyImages.forEach(img=>{
+
+    img.style.opacity=".3";
+    img.style.transform="scale(.95)";
+    img.style.transition=".6s";
+
+    observer.observe(img);
+
+});
+
+
+/*=========================================
+        DISABLE RIGHT CLICK
+=========================================*/
+
+document.addEventListener("contextmenu",(e)=>{
+
+    e.preventDefault();
+
+});
+
+
+/*=========================================
+        DISABLE F12
+=========================================*/
+
+document.addEventListener("keydown",(e)=>{
+
+    if(
+
+        e.key==="F12" ||
+
+        (e.ctrlKey && e.shiftKey && e.key==="I") ||
+
+        (e.ctrlKey && e.shiftKey && e.key==="J") ||
+
+        (e.ctrlKey && e.key==="U")
+
+    ){
+
+        e.preventDefault();
+
+    }
+
+});
 
 
 /*=========================================
         WEBSITE READY
 =========================================*/
 
-console.log("%c✔ EduNova Institute V5 Ready",
-"color:green;font-size:18px;font-weight:bold;");
+console.log(
+"========================================"
+);
 
-// CONTACT FORM POPUP
+console.log(
+" EduNova Institute Final Version Loaded "
+);
 
-const contactForm = document.getElementById("contactForm");
-const successPopup = document.getElementById("successPopup");
+console.log(
+" All Features Working Successfully "
+);
 
-
-if(contactForm){
-
-contactForm.addEventListener("submit", function(e){
-
-    e.preventDefault();
-
-    successPopup.classList.add("active");
-
-    contactForm.reset();
-
-});
-
-}
-
-
-
-// CLOSE POPUP
-
-function closePopup(){
-
-    successPopup.classList.remove("active");
-
-}
+console.log(
+"========================================");
